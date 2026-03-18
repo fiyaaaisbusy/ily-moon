@@ -1,1 +1,237 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hmm 👀</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffd6e0, #e0c3fc);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.box {
+  position: relative;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(15px);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 320px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+h1 {
+  color: #ff4d6d;
+  min-height: 60px;
+  font-size: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 15px;
+  margin: 8px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #888;
+  color: white;
+  position: absolute;
+}
+
+img {
+  width: 120px;
+  margin: 10px;
+  border-radius: 12px;
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  font-size: 16px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-10vh);}
+}
+
+/* shake */
+@keyframes shake {
+  0% {transform: translateX(0);}
+  25% {transform: translateX(-4px);}
+  50% {transform: translateX(4px);}
+  75% {transform: translateX(-4px);}
+  100% {transform: translateX(0);}
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box" id="mainBox">
+  <h1 id="question"></h1>
+  <button class="yes" onclick="nextQuestion()">Yes</button>
+  <button class="no" id="noBtn">No</button>
+</div>
+
+<script>
+const questions = [
+  "do you love me? 😝",
+  "Are you sure!!!???",
+  "um...Like REALLY sure? 👀",
+  "You won’t leave me, right?",
+  "Final answer? (you still have time...😝☝🏻)"
+];
+
+let index = 0;
+let noSize = 1;
+
+function typeText(text) {
+  let i = 0;
+  const q = document.getElementById("question");
+  q.innerText = "";
+
+  const interval = setInterval(() => {
+    q.innerText += text[i];
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 30);
+}
+
+typeText(questions[0]);
+
+function nextQuestion() {
+  index++;
+
+  if (index < questions.length) {
+    typeText(questions[index]);
+  } else {
+    showMemes();
+  }
+}
+
+// NO BUTTON (safe chaos 😈)
+const noBtn = document.getElementById("noBtn");
+
+function moveNo() {
+  const box = document.getElementById("mainBox");
+  const maxX = box.clientWidth - 80;
+  const maxY = box.clientHeight - 40;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+
+noBtn.addEventListener("click", () => {
+  noSize -= 0.2;
+
+  if (noSize <= 0.3) {
+    noBtn.style.display = "none";
+  } else {
+    noBtn.style.transform = `scale(${noSize})`;
+    moveNo();
+  }
+});
+
+// FINAL CHAOS 💀
+function showMemes() {
+  document.getElementById("mainBox").innerHTML = `
+    <img src="cat.jpg">
+    <img src="rose.jpg" id="rose">
+    <div id="mwah">*mwah* 💋</div>
+  `;
+
+  const rose = document.getElementById("rose");
+  const mwah = document.getElementById("mwah");
+
+  mwah.style.position = "absolute";
+  mwah.style.top = "50%";
+  mwah.style.left = "50%";
+  mwah.style.transform = "translate(-50%, -50%) scale(0)";
+  mwah.style.fontSize = "24px";
+  mwah.style.opacity = "0";
+  mwah.style.transition = "0.3s";
+
+  rose.style.position = "absolute";
+  rose.style.left = "-100px";
+  rose.style.top = "60%";
+  rose.style.transition = "1s";
+
+  setTimeout(() => {
+    rose.style.left = "120%";
+
+    mwah.style.opacity = "1";
+    mwah.style.transform = "translate(-50%, -50%) scale(1.5)";
+
+    document.body.classList.add("shake");
+    setTimeout(() => document.body.classList.remove("shake"), 300);
+
+    for (let i = 0; i < 10; i++) {
+      let kiss = document.createElement("div");
+      kiss.innerText = "💋";
+      kiss.style.position = "absolute";
+      kiss.style.left = "50%";
+      kiss.style.top = "50%";
+      kiss.style.transition = "0.8s";
+      document.body.appendChild(kiss);
+
+      setTimeout(() => {
+        kiss.style.left = (Math.random()*100) + "vw";
+        kiss.style.top = (Math.random()*100) + "vh";
+        kiss.style.opacity = "0";
+      }, 50);
+
+      setTimeout(() => kiss.remove(), 800);
+    }
+
+  }, 200);
+
+  setTimeout(() => {
+    document.getElementById("mainBox").innerHTML = `
+      <h1>see… wasn’t that hard—yet I still had to propose first 😣 (not complaining tho 😝, mwahh)</h1>
+    `;
+  }, 2500);
+}
+
+// floating hearts 💖
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 700);
+</script>
+
+</body>
+</html>
